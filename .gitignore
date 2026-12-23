@@ -1,0 +1,13 @@
+# data và kết quả chạy
+data/
+outputs/
+
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# khoá bí mật và file hệ thống
+kaggle.json
+.env
+.DS_Store
