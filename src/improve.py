@@ -86,6 +86,7 @@ class Data:
         inst = load_instalments()
         loans = loan_table(inst)
         bureau = bureau_table()
+        self.loans, self.bureau = loans, bureau   # src/fusion.py dùng lại
         wide = build_wide(inst, loans, bureau)
         self.groups = {k: base[[ID_COL]].join(v, on=ID_COL).drop(columns=ID_COL) for k, v in wide.items()}
         self.groups["ratio"] = ratio_features(base)
