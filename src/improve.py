@@ -23,6 +23,7 @@ from src.features_v2 import (build_wide, bureau_table, cross_features, load_inst
                              ratio_features)
 from src.models import LGBM_PARAMS, predict_lgbm
 from src.nested import TEST, train_columns, valid_versions
+from src.self_labels import late_features, rate_features
 from src.stage1 import neighbour_scores, row_scores
 from src.train import load_test, load_train
 
@@ -41,6 +42,10 @@ EXPERIMENTS = {
     "gru": (ALL_WIDE, ["seq_gru"], SLOW),
     "gru_shuffle": (ALL_WIDE, ["seq_gru_shuffle"], SLOW),
     "transformer": (ALL_WIDE, ["seq_transformer"], SLOW),
+    # Vòng 4: thêm vào bản "row", đang tốt nhất
+    "row_rate": (ALL_WIDE + ["rate"], ["loan", "bureau"], SLOW),    # lãi suất ước tính
+    "row_late": (ALL_WIDE + ["late"], ["loan", "bureau"], SLOW),    # tự gắn nhãn trả trễ
+    "row_gru": (ALL_WIDE, ["loan", "bureau", "seq_gru"], SLOW),
     "all": (ALL_WIDE, ["loan", "bureau", "knn", "seq_gru", "seq_transformer"], SLOW),
 }
 # N_SEEDS=1 để sàng lọc nhanh, 3 (mặc định) để có số chính thức
@@ -78,7 +83,7 @@ class Data:
         for col in train:   # nối hai bảng có thể làm mất kiểu category
             if isinstance(train[col].dtype, pd.CategoricalDtype):
                 base[col] = pd.Categorical(base[col], categories=train[col].cat.categories)
-        inst, loans, bureau = load_instalments(), None, None
+        inst = load_instalments()
         loans = loan_table(inst)
         bureau = bureau_table()
         wide = build_wide(inst, loans, bureau)
@@ -86,6 +91,11 @@ class Data:
         self.groups["ratio"] = ratio_features(base)
         self.groups["cross"] = cross_features(base, pd.concat(wide.values(), axis=1))
         app = base.set_index(ID_COL)
+        wanted = {g for n in names for g in EXPERIMENTS[n][0]}
+        if "rate" in wanted:
+            self.groups["rate"] = rate_features(base, loans)
+        if "late" in wanted:
+            self.groups["late"] = late_features(base, loans, inst, self.target)
         for build in FEATURE_BUILDERS.values():
             base = add_table(base, build())
         self.base = base
@@ -104,6 +114,7 @@ class Data:
                 self.stage1[name] = neighbour_scores(app, self.fold, self.target)
             else:
                 self.stage1[name] = load_sequence_scores(name)
+            pd.to_pickle(self.stage1[name], OUTPUT_DIR / f"stage1_{name}.pkl")
 
     def matrix(self, groups):
         X = pd.concat([self.base.drop(columns=[ID_COL, TARGET_COL, "FOLD"])]
@@ -153,7 +164,9 @@ def summarize(runs):
     old = pd.read_csv(ROOT / "results" / "baseline_results.csv")
     old = old[old["experiment"] == "lgbm_5_card"].set_index("seed")[FOLD_COLS].set_axis(range(N_FOLDS), axis=1)
     old = old.rename_axis(columns="fold").stack()
-    auc = runs.set_index(["experiment", "seed", "fold"])["auc"].unstack("experiment", sort=False)
+    # Không dùng unstack(sort=False): bản pandas trên Kaggle xếp nhầm giá trị giữa các cột
+    auc = runs.pivot(index=["seed", "fold"], columns="experiment", values="auc")
+    auc = auc[list(runs["experiment"].unique())]
     diff = auc.sub(old.reindex(auc.index), axis=0)
     return pd.DataFrame({
         "n_features": runs.groupby("experiment", sort=False)["n_features"].first(),
