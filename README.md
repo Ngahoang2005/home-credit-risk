@@ -43,6 +43,27 @@ Kaggle chấm ngày 24/12/2026 (nộp sau hạn). Mỗi điểm test là trung b
 | `lgbm_app` | 0.7590 | 0.7473 | 0.7490 |
 | `lgbm_5_card` | 0.7882 | 0.7850 | 0.7885 |
 
+## Cải tiến kiến trúc
+
+Cùng 5 fold với baseline, cùng một bộ 620 feature (`src/features_v2.py`), chỉ đổi mô hình. AUC từng fold ở `results/improve_screening.csv` và `results/blend_screening.csv`.
+
+| Mô hình | Số seed | AUC valid |
+|---|---|---|
+| Mốc: LightGBM trên bộ feature mới (`wide_slow`) | 3 | 0.7991 |
+| LightGBM 2 tầng, tầng 1 chấm từng khoản vay cũ (`row`) | 3 | **0.8008** |
+| Tầng 1 là GRU đọc 96 tháng (`gru`) | 1 | 0.7998 |
+| Tầng 1 là GRU, tháng bị xáo trộn (`gru_shuffle`) | 1 | 0.7996 |
+| Tầng 1 là Transformer đọc 96 tháng (`transformer`) | 1 | 0.7995 |
+| Tầng 1 là 500 khách giống nhất (`knn`) | 1 | 0.7990 |
+| Mạng nơ-ron, chỉ hồ sơ (`net_tab`) | 1 | 0.7945 |
+| Mạng nơ-ron, hồ sơ + chuỗi tháng (`net_tab_months`) | 1 | 0.7944 |
+| Mạng nơ-ron, hồ sơ + từng khoản vay (`net_tab_loans`) | 1 | 0.7940 |
+| Mạng nơ-ron, đủ ba nguồn (`net_fusion`) | 1 | 0.7932 |
+| Mạng `net_tab_loans` thêm bài tập phụ (`net_loans_aux`) | 1 | 0.7932 |
+| Ghép `row` (1 seed, 0.8011) với `net_tab`, trọng số 0.8 và 0.2 | 1 | **0.8014** |
+
+Cách chạy ghi ở đầu `src/improve.py`, `src/sequence.py`, `src/fusion.py` và `src/blend.py`.
+
 ## Các file
 
 | File | Việc |
