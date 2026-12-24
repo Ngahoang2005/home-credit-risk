@@ -1,0 +1,12 @@
+experiment,tables,n_features,n_seeds,auc_mean,std_folds,std_seeds,gain_vs_lgbm_app
+logistic_app,application,121,1,0.74857,0.004,,-0.01047
+lgbm_app,application,121,3,0.75904,0.00429,0.00046,0.0
+lgbm_1_inst,application+installments,145,3,0.77248,0.00272,0.0001,0.01344
+lgbm_2_prev,application+installments+previous,167,3,0.77816,0.00302,9e-05,0.01912
+lgbm_3_pos,application+installments+previous+pos,186,3,0.77964,0.00282,0.0001,0.0206
+lgbm_4_bureau,application+installments+previous+pos+bureau,220,3,0.78674,0.0028,0.00018,0.0277
+lgbm_5_card,application+installments+previous+pos+bureau+credit_card,241,3,0.78824,0.00281,0.00038,0.0292
+lgbm_only_prev,application+previous,143,3,0.76894,0.00418,7e-05,0.00991
+lgbm_only_pos,application+pos,140,3,0.769,0.00382,0.00016,0.00996
+lgbm_only_bureau,application+bureau,155,3,0.76993,0.00418,0.00035,0.01089
+lgbm_only_card,application+credit_card,142,3,0.76444,0.00407,0.0002,0.00541
