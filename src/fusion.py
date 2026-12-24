@@ -16,6 +16,13 @@ Các bản để biết nhánh nào có ích, mọi thứ khác giữ nguyên:
     tab_months  thêm chuỗi tháng
     tab_loans   thêm từng khoản vay
     fusion      đủ ba nhánh
+    loans_aux   tab_loans, thêm một bài tập phụ: từng khoản vay phải tự đoán được nhãn của khách
+    fusion_aux  fusion, bài tập phụ cho cả khoản vay và GRU
+    tab_row     tab, thêm điểm tầng 1 của mô hình chấm từng khoản vay (src/stage1.py)
+
+Bài tập phụ (deep supervision): khi học chung, hồ sơ đã đủ mạnh nên nhánh lịch sử nhận rất ít tín
+hiệu sửa sai. Bắt nhánh đó tự đoán nhãn thì nó phải học được cách đọc lịch sử.
+tab_row cần stage1_loan.pkl và stage1_bureau.pkl do `python -m src.improve row` ghi ra.
 
 Dùng cùng 5 fold như LightGBM. Ghi outputs/pred_net_<tên>.csv, cùng dạng với src/improve.py.
 """
@@ -33,9 +40,14 @@ from sklearn.preprocessing import QuantileTransformer
 from torch import nn
 
 from src.config import ID_COL, N_FOLDS, OUTPUT_DIR, SEED
+from src.nested import TEST, train_columns, valid_versions
 from src.sequence import DEVICE, build_sequences
 
-VARIANTS = {"tab": (False, False), "tab_months": (True, False), "tab_loans": (False, True), "fusion": (True, True)}
+# Tên: (dùng chuỗi tháng, dùng khoản vay, bài tập phụ)
+VARIANTS = {"tab": (False, False, False), "tab_months": (True, False, False), "tab_loans": (False, True, False),
+            "fusion": (True, True, False), "loans_aux": (False, True, True), "fusion_aux": (True, True, True),
+            "tab_row": (False, False, False)}
+AUX_WEIGHT = 0.3
 CACHE = OUTPUT_DIR / "fusion_inputs"
 MAX_LOANS = 20     # số khoản gần nhất giữ lại cho mỗi loại
 EPOCHS = int(os.environ.get("EPOCHS", 10))
@@ -129,9 +141,10 @@ class Look(nn.Module):
 
 
 class FusionNet(nn.Module):
-    def __init__(self, shape, use_months, use_loans, width=64, hidden=384, members=16, drop=0.25):
+    def __init__(self, shape, use_months, use_loans, aux, width=64, hidden=384, members=16, drop=0.25):
         super().__init__()
         self.use_months, self.use_loans, self.members = use_months, use_loans, members
+        self.aux = aux   # bật bài tập phụ
         n = shape["tab_x"]
         self.weight = nn.Parameter(torch.randn(n, 6) * 0.3)   # mỗi cột số có 6 đường gãy khúc riêng
         self.bias = nn.Parameter(torch.randn(n, 6) * 0.5)
@@ -142,6 +155,7 @@ class FusionNet(nn.Module):
             self.month_in = nn.Sequential(nn.Linear(shape["months"], width), nn.LayerNorm(width), nn.GELU())
             self.gru = nn.GRU(width, width, batch_first=True)
             self.look_months = Look(width)
+            self.month_guess = nn.Linear(width, 1)
             flat += width * 2
         if use_loans:
             self.loan_codes, self.bureau_codes = Codes(shape["loan_sizes"]), Codes(shape["bureau_sizes"])
@@ -151,6 +165,7 @@ class FusionNet(nn.Module):
                                                norm_first=True, activation="gelu")
             self.loan_body = nn.TransformerEncoder(layer, 1, enable_nested_tensor=False)
             self.look_loans = Look(width)
+            self.loan_guess = nn.Linear(width, 1)
             flat += width
         # Mỗi thành viên nhìn đầu vào qua một bộ dấu cộng trừ riêng, còn lại dùng chung
         self.view = nn.Parameter(torch.randint(0, 2, (members, flat)).float() * 2 - 1)
@@ -163,8 +178,11 @@ class FusionNet(nn.Module):
         x, c = b["tab_x"].float(), self.codes(b["tab_c"])
         parts = [x, torch.relu(x[..., None] * self.weight + self.bias).flatten(1), c]
         query = self.ask(torch.cat([x, c], 1))
+        guesses = []   # (log-odds, trọng số) của các bài tập phụ
         if self.use_months:
             h, _ = self.gru(self.month_in(b["months_x"].float()) * b["months_mask"][..., None])
+            if self.aux:
+                guesses.append((self.month_guess(h[:, -1]), b["months_mask"].any(1, keepdim=True).float()))
             parts += [h[:, -1], self.look_months(query, h, b["months_mask"])]
         if self.use_loans:
             tokens = torch.cat([
@@ -175,9 +193,11 @@ class FusionNet(nn.Module):
             safe = mask.clone()
             safe[:, 0] = True
             tokens = self.loan_body(tokens, src_key_padding_mask=~safe)
+            if self.aux:   # mỗi khách nặng như nhau, dù có 1 hay 40 khoản
+                guesses.append((self.loan_guess(tokens)[..., 0], mask / mask.sum(1, keepdim=True).clamp(min=1)))
             parts.append(self.look_loans(query, tokens, mask))
         h = self.body(torch.cat(parts, 1)[:, None] * self.view)   # (khách, thành viên, hidden)
-        return (h * self.out_w).sum(-1) + self.out_b
+        return (h * self.out_w).sum(-1) + self.out_b, guesses
 
 
 # ---------------------------------------------------------------- train
@@ -206,7 +226,7 @@ def predict(net, data, idx, batch=4096):
     out = []
     with torch.no_grad(), torch.autocast(DEVICE, enabled=DEVICE == "cuda"):
         for part in torch.as_tensor(idx, device=DEVICE).split(batch):
-            out.append(torch.sigmoid(net(data(part)).float()).mean(1).cpu())
+            out.append(torch.sigmoid(net(data(part))[0].float()).mean(1).cpu())
     return torch.cat(out).numpy()
 
 
@@ -227,8 +247,12 @@ def fit(data, y, fit_idx, stop_idx, flags, seed, batch=512):
             if len(part) < batch:
                 continue
             with torch.autocast(DEVICE, enabled=DEVICE == "cuda"):
-                out = net(data(part))
+                out, guesses = net(data(part))
                 loss = nn.functional.binary_cross_entropy_with_logits(out, target[part][:, None].expand_as(out))
+                for g, w in guesses:
+                    each = nn.functional.binary_cross_entropy_with_logits(
+                        g, target[part][:, None].expand_as(g), reduction="none")
+                    loss = loss + AUX_WEIGHT * (each * w).sum() / w.sum().clamp(min=1)
             opt.zero_grad()
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
@@ -243,18 +267,50 @@ def fit(data, y, fit_idx, stop_idx, flags, seed, batch=512):
     return net, log
 
 
+class Stage1Columns:
+    """Ghép điểm tầng 1 vào hồ sơ theo đúng quy tắc cặp fold của src/nested.py."""
+
+    def __init__(self, d):
+        found = [pd.read_pickle(OUTPUT_DIR / f"stage1_{n}.pkl") for n in ("loan", "bureau")]
+        self.scores = {p: pd.concat([f[p] for f in found], axis=1) for p in found[0]}
+        self.ids = pd.Index(d["ids"])
+        self.fold = pd.Series(d["fold"], index=self.ids)
+        self.tab = d["tab"]["x"]
+
+    def versions(self, k):
+        """Bốn bảng hồ sơ cho fold valid k: phần train giống nhau, phần valid và test khác nhau."""
+        train = train_columns(self.scores, self.fold, k)
+        rest = self.ids[self.fold.isin([k, TEST])]
+        qt = QuantileTransformer(n_quantiles=1000, output_distribution="normal", random_state=SEED).fit(train)
+        out = []
+        for part in valid_versions(self.scores, rest, k):
+            extra = pd.concat([train, part]).reindex(self.ids)
+            z = np.nan_to_num(qt.transform(extra)).clip(-4, 4)
+            out.append(np.hstack([self.tab, z, extra[["S1_LOAN_mean", "S1_BUREAU_mean"]].isna()]).astype("float16"))
+        return out
+
+
 def run(d, name):
     flags = VARIANTS[name]
-    data, y, fold = Batches(d, *flags), d["y"], d["fold"]
+    data, y, fold = Batches(d, *flags[:2]), d["y"], d["fold"]
+    stage1 = Stage1Columns(d) if name == "tab_row" else None
     test = np.flatnonzero(fold < 0)
     score, rows = np.zeros(len(y)), []
     for k in range(N_FOLDS):
         valid, train = np.flatnonzero(fold == k), np.flatnonzero((fold >= 0) & (fold != k))
+        tabs = [data.t["tab_x"]]
+        if stage1:
+            tabs = [torch.from_numpy(v).to(DEVICE) for v in stage1.versions(k)]
+            data.shape["tab_x"] = tabs[0].shape[1]
         for seed in range(SEED, SEED + N_SEEDS):
             start = time.time()
             a, b = train_test_split(train, test_size=0.1, stratify=y[train], random_state=seed)
+            data.t["tab_x"] = tabs[0]
             net, log = fit(data, y, a, b, flags, seed)
-            pred = predict(net, data, np.r_[valid, test])
+            pred = 0
+            for tab in tabs:
+                data.t["tab_x"] = tab
+                pred = pred + predict(net, data, np.r_[valid, test]) / len(tabs)
             score[valid] += pred[:len(valid)] / N_SEEDS
             score[test] += pred[len(valid):] / N_SEEDS / N_FOLDS
             auc = roc_auc_score(y[valid], pred[:len(valid)])
