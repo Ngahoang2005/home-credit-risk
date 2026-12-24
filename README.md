@@ -33,6 +33,16 @@ Kết quả ghi vào `outputs/results.csv` (từng lần chạy) và `outputs/su
 | `lgbm_only_bureau` | 0.7699 | 0.0042 | 0.0003 |
 | `lgbm_only_card` | 0.7644 | 0.0041 | 0.0002 |
 
+### Điểm trên tập test
+
+Kaggle chấm ngày 24/12/2026 (nộp sau hạn). Mỗi điểm test là trung bình của các mô hình ở 5 fold, LightGBM thêm 3 seed. Số ở `results/test_scores.csv`.
+
+| Thí nghiệm | AUC valid | AUC test (private) | AUC test (public) |
+|---|---|---|---|
+| `logistic_app` | 0.7486 | 0.7367 | 0.7407 |
+| `lgbm_app` | 0.7590 | 0.7473 | 0.7490 |
+| `lgbm_5_card` | 0.7882 | 0.7850 | 0.7885 |
+
 ## Các file
 
 | File | Việc |

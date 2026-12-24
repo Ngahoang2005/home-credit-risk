@@ -1,0 +1,4 @@
+experiment,auc_valid,auc_test_private,auc_test_public,submission_file
+logistic_app,0.74857,0.73665,0.74071,submission_logistic_app.csv
+lgbm_app,0.75904,0.74732,0.74897,submission_lgbm_app.csv
+lgbm_5_card,0.78823,0.78499,0.78848,submission_lgbm_5_card.csv
