@@ -43,3 +43,4 @@ Kết quả ghi vào `outputs/results.csv` (từng lần chạy) và `outputs/su
 | `src/models.py` | logistic regression và LightGBM |
 | `src/train.py` | chia fold, train và tính AUC |
 | `src/run_baselines.py` | danh sách thí nghiệm, chạy và ghi kết quả |
+| `src/predict_test.py` | dự đoán tập test và tạo file nộp cho Kaggle |

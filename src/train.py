@@ -30,6 +30,16 @@ def load_train():
     return df
 
 
+def load_test(train):
+    """Đọc application_test và xử lý giống hệt tập train. Bảng này không có cột TARGET."""
+    df = clean_application(load_table("application_test"))
+    for col in df.columns:
+        if not is_numeric_dtype(df[col]):
+            # Dùng danh sách giá trị của train, giá trị lạ chỉ có ở test thì để trống
+            df[col] = pd.Categorical(df[col], categories=train[col].cat.categories)
+    return df
+
+
 def cross_validate(df, model_name, seed):
     """Train 5 lần, mỗi lần chấm trên fold chưa được học.
 
