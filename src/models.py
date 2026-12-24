@@ -41,14 +41,14 @@ LGBM_PARAMS = {
 }
 
 
-def predict_lgbm(X_train, y_train, X_valid, seed):
+def predict_lgbm(X_train, y_train, X_valid, seed, params=LGBM_PARAMS):
     """LightGBM: tự xử lý ô trống và cột kiểu category."""
     # Tách 10% của phần train để quyết định lúc dừng.
     # Nếu dùng chính X_valid để dừng thì AUC đo được sẽ cao hơn thực tế một chút.
     X_fit, X_stop, y_fit, y_stop = train_test_split(
         X_train, y_train, test_size=0.1, stratify=y_train, random_state=seed)
 
-    model = lgb.LGBMClassifier(**LGBM_PARAMS, random_state=seed)
+    model = lgb.LGBMClassifier(**params, random_state=seed)
     model.fit(X_fit, y_fit, eval_set=[(X_stop, y_stop)], eval_metric="auc",
               callbacks=[lgb.early_stopping(100, first_metric_only=True, verbose=False)])
     return model.predict_proba(X_valid)[:, 1], model

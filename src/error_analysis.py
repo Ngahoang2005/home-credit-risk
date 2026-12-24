@@ -26,13 +26,13 @@ from sklearn.metrics import log_loss, roc_auc_score
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
 from src.config import ID_COL, MODEL_SEEDS, N_FOLDS, OUTPUT_DIR, ROOT, SEED, TARGET_COL
-from src.data import load_table
-from src.features import FEATURE_BUILDERS, add_table, safe_ratio
+from src.features import FEATURE_BUILDERS, add_table
+from src.features_v2 import (EXT, fixed_inst_features, load_instalments, ratio_features,
+                             time_inst_features)
 from src.models import MODELS
 from src.train import load_test, load_train
 
 NOT_FEATURES = (ID_COL, TARGET_COL, "FOLD")
-EXT = ["EXT_SOURCE_1", "EXT_SOURCE_2", "EXT_SOURCE_3"]
 
 
 def show(title, table, name=None):
@@ -44,55 +44,6 @@ def show(title, table, name=None):
 
 
 # ---------------------------------------------------------------- feature để thử
-
-
-def ratio_features(app):
-    """Nhóm 1: các tỉ lệ đơn giản từ bảng chính mà baseline chưa có."""
-    out = pd.DataFrame(index=app.index)
-    out["X_CREDIT_ANNUITY"] = safe_ratio(app["AMT_CREDIT"], app["AMT_ANNUITY"])
-    out["X_CREDIT_GOODS"] = safe_ratio(app["AMT_CREDIT"], app["AMT_GOODS_PRICE"])
-    out["X_ANNUITY_INCOME"] = safe_ratio(app["AMT_ANNUITY"], app["AMT_INCOME_TOTAL"])
-    out["X_CREDIT_INCOME"] = safe_ratio(app["AMT_CREDIT"], app["AMT_INCOME_TOTAL"])
-    out["X_EMPLOYED_AGE"] = safe_ratio(app["DAYS_EMPLOYED"], app["DAYS_BIRTH"])
-    ext = app[EXT]
-    out["X_EXT_MEAN"] = ext.mean(axis=1)
-    out["X_EXT_MIN"] = ext.min(axis=1)
-    out["X_EXT_MAX"] = ext.max(axis=1)
-    out["X_EXT_STD"] = ext.std(axis=1)
-    out["X_EXT_PROD"] = ext.prod(axis=1, skipna=False)
-    return out.astype("float32")
-
-
-def load_instalments():
-    """Gộp các lần trả của cùng một kỳ thành một dòng.
-
-    Bảng gốc có một dòng cho mỗi LẦN trả. Khách trả một kỳ làm hai lần sẽ có hai
-    dòng, dòng nào cũng trông như trả thiếu. Ở đây một dòng = một KỲ.
-    """
-    keys = ["SK_ID_PREV", "NUM_INSTALMENT_VERSION", "NUM_INSTALMENT_NUMBER"]
-    df = load_table("installments_payments", usecols=keys + [
-        ID_COL, "DAYS_INSTALMENT", "DAYS_ENTRY_PAYMENT", "AMT_INSTALMENT", "AMT_PAYMENT"])
-    df["DAYS_LATE"] = (df["DAYS_ENTRY_PAYMENT"] - df["DAYS_INSTALMENT"]).clip(lower=0)
-    df["LATE_MONEY"] = df["DAYS_LATE"] * df["AMT_PAYMENT"]
-    df["LINE_RATIO"] = safe_ratio(df["AMT_PAYMENT"], df["AMT_INSTALMENT"])
-
-    inst = df.groupby(keys, sort=False).agg(
-        **{ID_COL: (ID_COL, "first")},
-        DUE=("DAYS_INSTALMENT", "first"),
-        AMT_INSTALMENT=("AMT_INSTALMENT", "first"),
-        N_AMOUNTS=("AMT_INSTALMENT", "nunique"),
-        AMT_PAYMENT=("AMT_PAYMENT", "sum"),
-        DAYS_LATE=("DAYS_LATE", "max"),
-        LATE_MONEY=("LATE_MONEY", "sum"),
-        LINE_RATIO_MIN=("LINE_RATIO", "min"),
-        N_PAYMENTS=("DAYS_INSTALMENT", "size"),
-    ).reset_index()
-    inst["PAID_RATIO"] = safe_ratio(inst["AMT_PAYMENT"], inst["AMT_INSTALMENT"])
-    inst["IS_LATE"] = (inst["DAYS_LATE"] > 0).astype("int8")
-    inst["IS_UNDERPAID"] = (inst["PAID_RATIO"] < 0.999).astype("int8")
-    # Số ngày trễ tính theo phần tiền bị trễ: trễ 10 ngày cho 1% kỳ trả thì gần như bằng 0
-    inst["LATE_WEIGHTED"] = safe_ratio(inst["LATE_MONEY"], inst["AMT_INSTALMENT"])
-    return inst
 
 
 def paid_ratio_check(inst):
@@ -114,53 +65,6 @@ def paid_ratio_check(inst):
         ("tỉ lệ khách có ít nhất một kỳ trả thiếu thật", client["real"].mean()),
     ]
     return pd.DataFrame(rows, columns=["muc", "gia_tri"])
-
-
-def fixed_inst_features(inst):
-    """Nhóm 2: vẫn các ý của baseline, nhưng tính theo kỳ thay vì theo lần trả."""
-    out = inst.groupby(ID_COL).agg(
-        F_PAID_RATIO_MEAN=("PAID_RATIO", "mean"),
-        F_PAID_RATIO_MIN=("PAID_RATIO", "min"),
-        F_UNDERPAID_MEAN=("IS_UNDERPAID", "mean"),
-        F_UNDERPAID_SUM=("IS_UNDERPAID", "sum"),
-        F_LATE_WEIGHTED_MEAN=("LATE_WEIGHTED", "mean"),
-        F_LATE_WEIGHTED_MAX=("LATE_WEIGHTED", "max"),
-        F_SPLIT_MEAN=("N_PAYMENTS", lambda s: (s > 1).mean()),
-    )
-    return out.astype("float32")
-
-
-def time_inst_features(inst):
-    """Nhóm 3: hành vi thay đổi theo thời gian, thứ mà mean/max cả lịch sử làm mất."""
-    parts = []
-    for days in (90, 180, 365, 730):
-        g = inst[inst["DUE"] >= -days].groupby(ID_COL)
-        parts.append(g.agg(**{
-            f"T_LATE_MEAN_{days}": ("IS_LATE", "mean"),
-            f"T_LATE_DAYS_{days}": ("DAYS_LATE", "mean"),
-            f"T_UNDERPAID_{days}": ("IS_UNDERPAID", "mean"),
-        }))
-    out = pd.concat(parts, axis=1)
-    whole = inst.groupby(ID_COL)["IS_LATE"].mean()
-    out = out.reindex(whole.index)
-    # Dương = gần đây trễ nhiều hơn bình thường của chính khách đó
-    out["T_LATE_180_MINUS_ALL"] = out["T_LATE_MEAN_180"] - whole
-    out["T_LATE_365_MINUS_ALL"] = out["T_LATE_MEAN_365"] - whole
-    late = inst[inst["IS_LATE"] == 1].groupby(ID_COL)["DUE"]
-    out["T_DAYS_SINCE_LATE"] = late.max()
-    out["T_FIRST_LATE_DUE"] = late.min()
-
-    # Xu hướng số ngày trễ trên 12 kỳ gần nhất, xếp cũ đến mới (dương = đang xấu đi)
-    last = inst.sort_values([ID_COL, "DUE"]).groupby(ID_COL).tail(12).copy()
-    last["Y"] = last["DAYS_LATE"].clip(upper=60)
-    last["T"] = last.groupby(ID_COL).cumcount()
-    g = last.groupby(ID_COL)
-    dt = last["T"] - g["T"].transform("mean")
-    dy = last["Y"] - g["Y"].transform("mean")
-    slope = (dt * dy).groupby(last[ID_COL]).sum() / (dt ** 2).groupby(last[ID_COL]).sum().replace(0, np.nan)
-    out["T_LATE_SLOPE_12"] = slope
-    out["T_LATE_LAST_3"] = last.groupby(ID_COL).tail(3).groupby(ID_COL)["Y"].mean()
-    return out.astype("float32")
 
 
 # ---------------------------------------------------------------- train lấy điểm ngoài fold
