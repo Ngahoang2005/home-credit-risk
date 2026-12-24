@@ -3,7 +3,8 @@
     python -m src.improve wide               # chạy một thí nghiệm
     python -m src.improve wide wide_slow     # chạy nhiều thí nghiệm
 
-Mọi thí nghiệm dùng đúng 5 fold và 3 seed của baseline, nên so được từng lần train một.
+Mọi thí nghiệm dùng đúng 5 fold và các seed của baseline, nên so được từng lần train một.
+Đặt N_SEEDS=1 để sàng lọc nhanh, bỏ trống để chạy đủ 3 seed.
 Ghi vào outputs/: improve_runs.csv, improve_summary.csv, và pred_<tên>.csv (điểm ngoài
 fold của train, điểm trung bình của test).
 """
@@ -42,6 +43,8 @@ EXPERIMENTS = {
     "transformer": (ALL_WIDE, ["seq_transformer"], SLOW),
     "all": (ALL_WIDE, ["loan", "bureau", "knn", "seq_gru", "seq_transformer"], SLOW),
 }
+# N_SEEDS=1 để sàng lọc nhanh, 3 (mặc định) để có số chính thức
+SEEDS = MODEL_SEEDS[:int(os.environ.get("N_SEEDS", len(MODEL_SEEDS)))]
 FOLD_COLS = [f"auc_fold{i}" for i in range(N_FOLDS)]
 
 
@@ -109,7 +112,7 @@ class Data:
         return X
 
 
-def run_experiment(data, name, seeds=MODEL_SEEDS):
+def run_experiment(data, name, seeds=SEEDS):
     """Train 5 fold x 3 seed. Trả về AUC từng lần, điểm ngoài fold, điểm test, độ quan trọng."""
     groups, stage1, params = EXPERIMENTS[name]
     X = data.matrix(groups)
