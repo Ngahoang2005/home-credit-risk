@@ -1,0 +1,29 @@
+﻿bang,cot,van_de,so_luong,tong_so,cach_xu_ly,ly_do,ti_le_%
+application,DAYS_EMPLOYED,ghi 365243,55374,307511,"đổi thành ô trống, thêm cột đánh dấu",khách hàng không đi làm,18.01
+application,OWN_CAR_AGE,xe ghi 64 hoặc 65 tuổi,3334,307511,"đổi thành ô trống, thêm cột đánh dấu",có khả năng là số điền thay,1.08
+application,OWN_CAR_AGE,có xe nhưng không ghi tuổi xe,5,307511,giữ nguyên,quá ít,0.0
+application,AMT_INCOME_TOTAL,thu nhập 117.000.000,1,307511,đổi thành ô trống,có khả năng gõ thừa số 0,0.0
+application,AMT_REQ_CREDIT_BUREAU_QRT,261 lần tra cứu trong một quý,1,307511,đổi thành ô trống,khó là thật,0.0
+application,OBS_30_CNT_SOCIAL_CIRCLE,348 người quen,1,307511,đổi thành ô trống,khó là thật,0.0
+application,OBS_60_CNT_SOCIAL_CIRCLE,trên 100 người quen,1,307511,đổi thành ô trống,khó là thật,0.0
+application,CODE_GENDER,ghi XNA,4,307511,đổi thành ô trống,không biết giới tính,0.0
+application,NAME_FAMILY_STATUS,ghi Unknown,2,307511,đổi thành ô trống,không biết tình trạng hôn nhân,0.0
+bureau,AMT_CREDIT_SUM_DEBT,khoản vay đã đóng mà vẫn còn nợ,6618,1716428,giữ nguyên,có khả năng cập nhật chậm,0.39
+bureau,DAYS_ENDDATE_FACT,đang trả mà đã có ngày kết thúc,1969,1716428,giữ nguyên,có khả năng cập nhật chậm,0.11
+bureau,AMT_CREDIT_SUM_DEBT,còn nợ nhiều hơn số tiền đã vay,29642,1716428,giữ nguyên,có khả năng do lãi và phí,1.73
+bureau,mọi cột,dòng giống hệt nhau trừ mã khoản vay,2059,1716428,giữ nguyên,chưa biết có phải ghi hai lần không,0.12
+bureau_balance,SK_ID_BUREAU,mã khoản vay không có trong bureau,43041,817395,không dùng,không biết của khách hàng nào,5.27
+POS_CASH_balance,SK_ID_PREV,mã khoản vay không có trong previous_application,37422,936325,giữ nguyên,vẫn biết khách hàng nhờ SK_ID_CURR,4.0
+POS_CASH_balance,CNT_INSTALMENT_FUTURE,đã trả xong mà vẫn còn kỳ,4,10001358,giữ nguyên,quá ít,0.0
+POS_CASH_balance,khóa,trùng khoản vay và tháng,0,10001358,giữ nguyên,xem lại nếu khác 0,0.0
+credit_card_balance,SK_ID_PREV,mã khoản vay không có trong previous_application,11372,104307,giữ nguyên,vẫn biết khách hàng nhờ SK_ID_CURR,10.9
+credit_card_balance,AMT_BALANCE,nợ vượt hạn mức thẻ,342354,3840312,giữ nguyên,có khả năng do lãi và phí,8.91
+credit_card_balance,AMT_DRAWINGS_CURRENT,tổng tiền tiêu khác các loại cộng lại,6917,3840312,giữ nguyên,quá ít,0.18
+credit_card_balance,khóa,trùng khoản vay và tháng,0,3840312,giữ nguyên,xem lại nếu khác 0,0.0
+installments_payments,SK_ID_PREV,mã khoản vay không có trong previous_application,38847,997752,giữ nguyên,vẫn biết khách hàng nhờ SK_ID_CURR,3.89
+previous_application,DAYS_FIRST_DRAWING,ghi 365243,934444,1670214,"đổi thành ô trống, thêm cột đánh dấu",chưa kết thúc hoặc không áp dụng,55.95
+previous_application,DAYS_FIRST_DUE,ghi 365243,40645,1670214,"đổi thành ô trống, thêm cột đánh dấu",chưa kết thúc hoặc không áp dụng,2.43
+previous_application,DAYS_LAST_DUE_1ST_VERSION,ghi 365243,93864,1670214,"đổi thành ô trống, thêm cột đánh dấu",chưa kết thúc hoặc không áp dụng,5.62
+previous_application,DAYS_LAST_DUE,ghi 365243,211221,1670214,"đổi thành ô trống, thêm cột đánh dấu",chưa kết thúc hoặc không áp dụng,12.65
+previous_application,DAYS_TERMINATION,ghi 365243,225913,1670214,"đổi thành ô trống, thêm cột đánh dấu",chưa kết thúc hoặc không áp dụng,13.53
+application_test,REGION_RATING_CLIENT_W_CITY,"ghi -1, trong khi chỉ có mức 1, 2, 3",1,48744,đổi thành ô trống,không có mức -1 trong tài liệu,0.002
