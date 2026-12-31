@@ -1,0 +1,17 @@
+﻿cột,nhóm thấp nhất,% thấp nhất,nhóm cao nhất,% cao nhất,chênh lệch
+OCCUPATION_TYPE,Accountants,4.83,Low-skill Laborers,17.15,12.32
+ORGANIZATION_TYPE,Security Ministries,4.86,Transport: type 3,15.75,10.89
+NAME_HOUSING_TYPE,Office apartment,6.57,Rented apartment,12.31,5.74
+NAME_EDUCATION_TYPE,Higher education,5.36,Lower secondary,10.93,5.57
+WALLSMATERIAL_MODE,Monolithic,4.72,Wooden,9.7,4.98
+NAME_TYPE_SUITE,(để trống),5.42,Other_B,9.83,4.41
+NAME_INCOME_TYPE,Pensioner,5.39,Working,9.59,4.2
+NAME_FAMILY_STATUS,Widow,5.82,Civil marriage,9.94,4.12
+HOUSETYPE_MODE,block of flats,6.94,specific housing,10.14,3.2
+CODE_GENDER,F,7.0,M,10.14,3.14
+NAME_CONTRACT_TYPE,Revolving loans,5.48,Cash loans,8.35,2.87
+FONDKAPREMONT_MODE,org spec account,5.82,(để trống),8.62,2.8
+EMERGENCYSTATE_MODE,No,6.96,Yes,9.58,2.61
+FLAG_OWN_CAR,Y,7.24,N,8.5,1.26
+WEEKDAY_APPR_PROCESS_START,MONDAY,7.76,TUESDAY,8.35,0.59
+FLAG_OWN_REALTY,Y,7.96,N,8.32,0.36

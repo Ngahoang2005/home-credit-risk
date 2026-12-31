@@ -1,0 +1,7 @@
+﻿bảng,% có dữ liệu train,% có dữ liệu test,số dòng ở giữa train,số dòng ở giữa test,PSI số dòng
+bureau,85.6851,86.8209,4.0,5.0,0.0063
+previous_application,94.6493,98.0634,4.0,4.0,0.0491
+installments_payments,94.8399,98.3588,25.0,26.0,0.0485
+POS_CASH_balance,94.1248,98.0798,22.0,23.0,0.0498
+credit_card_balance,28.2608,34.1642,22.0,22.0,0.0777
+bureau_balance,29.9927,86.8025,110.0,165.0,1.6254

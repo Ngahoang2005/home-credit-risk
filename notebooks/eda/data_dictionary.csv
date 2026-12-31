@@ -1,0 +1,219 @@
+﻿bang,cot,nghia,loai,khoang_hop_ly,co_luc_nop_don
+application,AMT_INCOME_TOTAL,Thu nhập của khách,số tiền,> 0,có
+application,AMT_CREDIT,Số tiền vay,số tiền,> 0,có
+application,AMT_ANNUITY,Tiền trả mỗi kỳ,số tiền,"> 0, nhỏ hơn AMT_CREDIT",có
+application,AMT_GOODS_PRICE,Giá món hàng vay để mua,số tiền,> 0,có
+application,DAYS_BIRTH,Ngày sinh,số ngày,-36500 đến -6570,có
+application,DAYS_EMPLOYED,Bắt đầu việc hiện tại,số ngày,"<= 0, không lâu hơn tuổi",có
+application,DAYS_REGISTRATION,Lần cuối đổi đăng ký,số ngày,<= 0,có
+application,DAYS_ID_PUBLISH,Lần cuối đổi giấy tờ tùy thân,số ngày,<= 0,có
+application,DAYS_LAST_PHONE_CHANGE,Lần cuối đổi điện thoại,số ngày,<= 0,có
+application,NAME_CONTRACT_TYPE,Loại vay: tiền mặt hoặc quay vòng,nhóm chữ,2 nhóm,có
+application,NAME_TYPE_SUITE,Ai đi cùng lúc nộp đơn,nhóm chữ,"7 nhóm, có ô trống",có
+application,NAME_INCOME_TYPE,Nguồn thu nhập,nhóm chữ,"8 nhóm, 4 nhóm rất ít",có
+application,NAME_EDUCATION_TYPE,Học vấn cao nhất,nhóm có thứ tự,5 nhóm,có
+application,NAME_FAMILY_STATUS,Tình trạng hôn nhân,nhóm chữ,"5 nhóm, thêm Unknown",có
+application,NAME_HOUSING_TYPE,Tình trạng nhà ở,nhóm chữ,6 nhóm,có
+application,FLAG_OWN_CAR,Có xe hơi,cờ Y/N,Y hoặc N,có
+application,FLAG_OWN_REALTY,Có nhà hoặc căn hộ,cờ Y/N,Y hoặc N,có
+application,FLAG_MOBIL,Có cho số di động,cờ 0/1,0 hoặc 1,có
+application,FLAG_EMP_PHONE,Có cho số chỗ làm,cờ 0/1,0 hoặc 1,có
+application,FLAG_WORK_PHONE,Chưa rõ: tên và mô tả khác nhau,cờ 0/1,0 hoặc 1,có
+application,FLAG_CONT_MOBILE,Gọi di động có liên lạc được,cờ 0/1,0 hoặc 1,có
+application,FLAG_PHONE,Có cho số nhà (chưa chắc),cờ 0/1,0 hoặc 1,có
+application,FLAG_EMAIL,Có cho email,cờ 0/1,0 hoặc 1,có
+application,EXT_SOURCE_1,Điểm từ nguồn ngoài số 1,điểm,"0 đến 1, trống 56%",có
+application,EXT_SOURCE_2,Điểm từ nguồn ngoài số 2,điểm,0 đến 1,có
+application,EXT_SOURCE_3,Điểm từ nguồn ngoài số 3,điểm,"0 đến 1, trống 20%",có
+application,OBS_30_CNT_SOCIAL_CIRCLE,Số người quen được quan sát (mốc 30 ngày),số đếm,>= 0,có
+application,DEF_30_CNT_SOCIAL_CIRCLE,Số người quen trễ trên 30 ngày,số đếm,">= 0, không lớn hơn OBS_30",có
+application,OBS_60_CNT_SOCIAL_CIRCLE,Số người quen được quan sát (mốc 60 ngày),số đếm,>= 0,có
+application,DEF_60_CNT_SOCIAL_CIRCLE,Số người quen trễ trên 60 ngày,số đếm,">= 0, không lớn hơn OBS_60",có
+application,SK_ID_CURR,Mã đơn vay hiện tại,mã khóa,không trùng,có
+application,TARGET,"1 = từng khó trả nợ, 0 = còn lại",đáp án,"0 hoặc 1, chỉ có ở train",không
+application,CODE_GENDER,Giới tính,nhóm chữ,"F, M; XNA là không rõ",có
+application,CNT_CHILDREN,Số con,số đếm,">= 0, nhỏ hơn CNT_FAM_MEMBERS",có
+application,CNT_FAM_MEMBERS,Số người trong gia đình,số đếm,>= 1,có
+application,OWN_CAR_AGE,Tuổi của xe (năm),số đếm,">= 0, trống nếu không có xe",có
+application,OCCUPATION_TYPE,Nghề nghiệp,nhóm chữ,"18 nhóm, trống 31%",có
+application,ORGANIZATION_TYPE,Loại nơi làm việc,nhóm chữ,58 nhóm; XNA là không đi làm,có
+application,REGION_POPULATION_RELATIVE,"Mức đông dân của vùng, càng lớn càng đông",tỉ lệ,0 đến 1,có
+application,REGION_RATING_CLIENT,Xếp hạng vùng khách ở,nhóm có thứ tự,"1, 2, 3",có
+application,REGION_RATING_CLIENT_W_CITY,"Xếp hạng vùng, có tính thành phố",nhóm có thứ tự,"1, 2, 3",có
+application,WEEKDAY_APPR_PROCESS_START,Nộp đơn vào thứ mấy,nhóm chữ,7 ngày,có
+application,HOUR_APPR_PROCESS_START,Nộp đơn lúc mấy giờ,số đếm,0 đến 23,có
+application,REG_REGION_NOT_LIVE_REGION,Thường trú khác vùng liên lạc,cờ 0/1,0 hoặc 1,có
+application,REG_REGION_NOT_WORK_REGION,Thường trú khác vùng làm việc,cờ 0/1,0 hoặc 1,có
+application,LIVE_REGION_NOT_WORK_REGION,Liên lạc khác vùng làm việc,cờ 0/1,0 hoặc 1,có
+application,REG_CITY_NOT_LIVE_CITY,Thường trú khác thành phố liên lạc,cờ 0/1,0 hoặc 1,có
+application,REG_CITY_NOT_WORK_CITY,Thường trú khác thành phố làm việc,cờ 0/1,0 hoặc 1,có
+application,LIVE_CITY_NOT_WORK_CITY,Liên lạc khác thành phố làm việc,cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_2,"Có nộp giấy tờ số 2, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_3,"Có nộp giấy tờ số 3, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_4,"Có nộp giấy tờ số 4, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_5,"Có nộp giấy tờ số 5, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_6,"Có nộp giấy tờ số 6, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_7,"Có nộp giấy tờ số 7, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_8,"Có nộp giấy tờ số 8, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_9,"Có nộp giấy tờ số 9, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_10,"Có nộp giấy tờ số 10, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_11,"Có nộp giấy tờ số 11, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_12,"Có nộp giấy tờ số 12, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_13,"Có nộp giấy tờ số 13, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_14,"Có nộp giấy tờ số 14, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_15,"Có nộp giấy tờ số 15, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_16,"Có nộp giấy tờ số 16, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_17,"Có nộp giấy tờ số 17, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_18,"Có nộp giấy tờ số 18, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_19,"Có nộp giấy tờ số 19, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_20,"Có nộp giấy tờ số 20, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,FLAG_DOCUMENT_21,"Có nộp giấy tờ số 21, chưa rõ giấy gì",cờ 0/1,0 hoặc 1,có
+application,AMT_REQ_CREDIT_BUREAU_HOUR,Số lần bị tra tín dụng trong 1 giờ trước đơn,số đếm,>= 0,có
+application,AMT_REQ_CREDIT_BUREAU_DAY,Số lần bị tra tín dụng trong 1 ngày trước đơn,số đếm,>= 0,có
+application,AMT_REQ_CREDIT_BUREAU_WEEK,Số lần bị tra tín dụng trong 1 tuần trước đơn,số đếm,>= 0,có
+application,AMT_REQ_CREDIT_BUREAU_MON,Số lần bị tra tín dụng trong 1 tháng trước đơn,số đếm,>= 0,có
+application,AMT_REQ_CREDIT_BUREAU_QRT,Số lần bị tra tín dụng trong 3 tháng trước đơn,số đếm,>= 0,có
+application,AMT_REQ_CREDIT_BUREAU_YEAR,Số lần bị tra tín dụng trong 1 năm trước đơn,số đếm,>= 0,có
+application,APARTMENTS_AVG,Tòa nhà: Căn hộ (AVG),số đã chuẩn hóa,0 đến 1,có
+application,BASEMENTAREA_AVG,Tòa nhà: Diện tích tầng hầm (AVG),số đã chuẩn hóa,0 đến 1,có
+application,YEARS_BEGINEXPLUATATION_AVG,Tòa nhà: Năm bắt đầu sử dụng (AVG),số đã chuẩn hóa,0 đến 1,có
+application,YEARS_BUILD_AVG,Tòa nhà: Năm xây (AVG),số đã chuẩn hóa,0 đến 1,có
+application,COMMONAREA_AVG,Tòa nhà: Diện tích chung (AVG),số đã chuẩn hóa,0 đến 1,có
+application,ELEVATORS_AVG,Tòa nhà: Thang máy (AVG),số đã chuẩn hóa,0 đến 1,có
+application,ENTRANCES_AVG,Tòa nhà: Lối vào (AVG),số đã chuẩn hóa,0 đến 1,có
+application,FLOORSMAX_AVG,Tòa nhà: Số tầng cao nhất (AVG),số đã chuẩn hóa,0 đến 1,có
+application,FLOORSMIN_AVG,Tòa nhà: Số tầng thấp nhất (AVG),số đã chuẩn hóa,0 đến 1,có
+application,LANDAREA_AVG,Tòa nhà: Diện tích đất (AVG),số đã chuẩn hóa,0 đến 1,có
+application,LIVINGAPARTMENTS_AVG,Tòa nhà: Căn hộ để ở (AVG),số đã chuẩn hóa,0 đến 1,có
+application,LIVINGAREA_AVG,Tòa nhà: Diện tích để ở (AVG),số đã chuẩn hóa,0 đến 1,có
+application,NONLIVINGAPARTMENTS_AVG,Tòa nhà: Căn hộ không để ở (AVG),số đã chuẩn hóa,0 đến 1,có
+application,NONLIVINGAREA_AVG,Tòa nhà: Diện tích không để ở (AVG),số đã chuẩn hóa,0 đến 1,có
+application,APARTMENTS_MODE,Tòa nhà: Căn hộ (MODE),số đã chuẩn hóa,0 đến 1,có
+application,BASEMENTAREA_MODE,Tòa nhà: Diện tích tầng hầm (MODE),số đã chuẩn hóa,0 đến 1,có
+application,YEARS_BEGINEXPLUATATION_MODE,Tòa nhà: Năm bắt đầu sử dụng (MODE),số đã chuẩn hóa,0 đến 1,có
+application,YEARS_BUILD_MODE,Tòa nhà: Năm xây (MODE),số đã chuẩn hóa,0 đến 1,có
+application,COMMONAREA_MODE,Tòa nhà: Diện tích chung (MODE),số đã chuẩn hóa,0 đến 1,có
+application,ELEVATORS_MODE,Tòa nhà: Thang máy (MODE),số đã chuẩn hóa,0 đến 1,có
+application,ENTRANCES_MODE,Tòa nhà: Lối vào (MODE),số đã chuẩn hóa,0 đến 1,có
+application,FLOORSMAX_MODE,Tòa nhà: Số tầng cao nhất (MODE),số đã chuẩn hóa,0 đến 1,có
+application,FLOORSMIN_MODE,Tòa nhà: Số tầng thấp nhất (MODE),số đã chuẩn hóa,0 đến 1,có
+application,LANDAREA_MODE,Tòa nhà: Diện tích đất (MODE),số đã chuẩn hóa,0 đến 1,có
+application,LIVINGAPARTMENTS_MODE,Tòa nhà: Căn hộ để ở (MODE),số đã chuẩn hóa,0 đến 1,có
+application,LIVINGAREA_MODE,Tòa nhà: Diện tích để ở (MODE),số đã chuẩn hóa,0 đến 1,có
+application,NONLIVINGAPARTMENTS_MODE,Tòa nhà: Căn hộ không để ở (MODE),số đã chuẩn hóa,0 đến 1,có
+application,NONLIVINGAREA_MODE,Tòa nhà: Diện tích không để ở (MODE),số đã chuẩn hóa,0 đến 1,có
+application,APARTMENTS_MEDI,Tòa nhà: Căn hộ (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,BASEMENTAREA_MEDI,Tòa nhà: Diện tích tầng hầm (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,YEARS_BEGINEXPLUATATION_MEDI,Tòa nhà: Năm bắt đầu sử dụng (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,YEARS_BUILD_MEDI,Tòa nhà: Năm xây (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,COMMONAREA_MEDI,Tòa nhà: Diện tích chung (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,ELEVATORS_MEDI,Tòa nhà: Thang máy (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,ENTRANCES_MEDI,Tòa nhà: Lối vào (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,FLOORSMAX_MEDI,Tòa nhà: Số tầng cao nhất (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,FLOORSMIN_MEDI,Tòa nhà: Số tầng thấp nhất (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,LANDAREA_MEDI,Tòa nhà: Diện tích đất (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,LIVINGAPARTMENTS_MEDI,Tòa nhà: Căn hộ để ở (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,LIVINGAREA_MEDI,Tòa nhà: Diện tích để ở (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,NONLIVINGAPARTMENTS_MEDI,Tòa nhà: Căn hộ không để ở (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,NONLIVINGAREA_MEDI,Tòa nhà: Diện tích không để ở (MEDI),số đã chuẩn hóa,0 đến 1,có
+application,FONDKAPREMONT_MODE,Tòa nhà: Quỹ sửa chữa lớn (MODE),nhóm chữ,chưa rõ,có
+application,HOUSETYPE_MODE,Tòa nhà: Loại nhà (MODE),nhóm chữ,chưa rõ,có
+application,TOTALAREA_MODE,Tòa nhà: Tổng diện tích (MODE),số đã chuẩn hóa,0 đến 1,có
+application,WALLSMATERIAL_MODE,Tòa nhà: Vật liệu tường (MODE),nhóm chữ,chưa rõ,có
+application,EMERGENCYSTATE_MODE,Tòa nhà: Tình trạng nguy hiểm (MODE),nhóm chữ,chưa rõ,có
+bureau,SK_ID_CURR,Mã đơn đang xin,mã khóa,có thể trùng,có
+bureau,SK_ID_BUREAU,Mã khoản vay ở nơi khác,mã khóa,không trùng,có
+bureau,CREDIT_ACTIVE,Tình trạng khoản vay,nhóm chữ,4 nhóm,có
+bureau,CREDIT_CURRENCY,Loại tiền,nhóm chữ,"4 nhóm, 99,9% là currency 1",có
+bureau,CREDIT_TYPE,Loại vay,nhóm chữ,"15 nhóm, nhiều nhóm rất ít",có
+bureau,DAYS_CREDIT,Ngày xin khoản vay đó,số ngày,<= 0,có
+bureau,CREDIT_DAY_OVERDUE,Số ngày đang quá hạn,số ngày,>= 0,có
+bureau,DAYS_CREDIT_ENDDATE,Số ngày còn lại tới hạn,số ngày,âm hoặc dương,có
+bureau,DAYS_ENDDATE_FACT,Ngày kết thúc thật,số ngày,"<= 0, trống nếu chưa đóng",có
+bureau,DAYS_CREDIT_UPDATE,Lần cập nhật thông tin cuối,số ngày,<= 0,có
+bureau,CNT_CREDIT_PROLONG,Số lần gia hạn,số đếm,>= 0,có
+bureau,AMT_CREDIT_SUM,Số tiền vay,số tiền,>= 0,có
+bureau,AMT_CREDIT_SUM_DEBT,Số tiền còn nợ,số tiền,">= 0, trống 15%",có
+bureau,AMT_CREDIT_SUM_LIMIT,Hạn mức thẻ tín dụng,số tiền,">= 0, trống 34,5%",có
+bureau,AMT_CREDIT_SUM_OVERDUE,Số tiền đang quá hạn,số tiền,>= 0,có
+bureau,AMT_CREDIT_MAX_OVERDUE,Mức quá hạn cao nhất từng có,số tiền,">= 0, trống 65,5%",có
+bureau,AMT_ANNUITY,Tiền trả mỗi kỳ của khoản vay đó,số tiền,">= 0, trống 71,5%",có
+bureau_balance,SK_ID_BUREAU,Mã khoản vay ở nơi khác,mã khóa,"có thể trùng, mỗi tháng một dòng",có
+bureau_balance,MONTHS_BALANCE,"Tháng, tính từ lúc nộp đơn",số tháng,-96 đến 0,có
+bureau_balance,STATUS,Tình trạng trong tháng,nhóm chữ,"0 đúng hạn, 1-5 trễ tăng dần, C đã đóng, X không rõ",có
+previous_application,SK_ID_PREV,Mã đơn cũ tại Home Credit,mã khóa,không trùng,có
+previous_application,SK_ID_CURR,Mã đơn đang xin,mã khóa,có thể trùng,có
+previous_application,AMT_APPLICATION,Số tiền khách xin,số tiền,>= 0,có
+previous_application,AMT_CREDIT,Số tiền được duyệt cuối cùng,số tiền,>= 0,có
+previous_application,AMT_ANNUITY,Tiền trả mỗi kỳ,số tiền,">= 0, trống nếu đơn bị hủy",có
+previous_application,AMT_DOWN_PAYMENT,Tiền trả trước,số tiền,>= 0,có
+previous_application,AMT_GOODS_PRICE,Giá món hàng,số tiền,>= 0,có
+previous_application,RATE_DOWN_PAYMENT,Tỉ lệ trả trước,tỉ lệ,0 đến 1,có
+previous_application,RATE_INTEREST_PRIMARY,"Lãi suất, đã chuẩn hóa",tỉ lệ,0 đến 1,có
+previous_application,RATE_INTEREST_PRIVILEGED,"Lãi suất ưu đãi, đã chuẩn hóa",tỉ lệ,0 đến 1,có
+previous_application,CNT_PAYMENT,Số kỳ trả,số đếm,>= 0,có
+previous_application,NAME_CONTRACT_STATUS,"Kết quả: duyệt, hủy, từ chối, không dùng",nhóm chữ,4 nhóm,có
+previous_application,CODE_REJECT_REASON,Lý do từ chối,nhóm chữ,nhiều nhóm,có
+previous_application,DAYS_DECISION,Ngày ra quyết định,số ngày,<= 0,có
+previous_application,NAME_CONTRACT_TYPE,Loại vay,nhóm chữ,vài nhóm,có
+previous_application,NAME_CASH_LOAN_PURPOSE,Mục đích vay tiền mặt,nhóm chữ,nhiều nhóm,có
+previous_application,NAME_PAYMENT_TYPE,Cách khách chọn trả tiền,nhóm chữ,vài nhóm,có
+previous_application,NAME_TYPE_SUITE,Ai đi cùng lúc nộp đơn,nhóm chữ,vài nhóm,có
+previous_application,NAME_CLIENT_TYPE,Khách mới hay khách cũ,nhóm chữ,vài nhóm,có
+previous_application,NAME_GOODS_CATEGORY,Loại hàng,nhóm chữ,nhiều nhóm,có
+previous_application,NAME_PORTFOLIO,"Mảng: tiền mặt, trả góp, xe...",nhóm chữ,vài nhóm,có
+previous_application,NAME_PRODUCT_TYPE,Bán thêm hay khách tự tới,nhóm chữ,vài nhóm,có
+previous_application,CHANNEL_TYPE,Kênh tìm được khách,nhóm chữ,vài nhóm,có
+previous_application,SELLERPLACE_AREA,Khu vực bán của cửa hàng,chưa rõ,chưa rõ,có
+previous_application,NAME_SELLER_INDUSTRY,Ngành của người bán,nhóm chữ,nhiều nhóm,có
+previous_application,NAME_YIELD_GROUP,"Nhóm lãi suất: thấp, vừa, cao",nhóm có thứ tự,vài nhóm,có
+previous_application,PRODUCT_COMBINATION,Tên sản phẩm chi tiết,nhóm chữ,nhiều nhóm,có
+previous_application,WEEKDAY_APPR_PROCESS_START,Nộp vào thứ mấy,nhóm chữ,7 ngày,có
+previous_application,HOUR_APPR_PROCESS_START,Nộp lúc mấy giờ,số đếm,0 đến 23,có
+previous_application,FLAG_LAST_APPL_PER_CONTRACT,Đơn cuối của hợp đồng đó,cờ Y/N,Y hoặc N,có
+previous_application,NFLAG_LAST_APPL_IN_DAY,Đơn cuối trong ngày,cờ 0/1,0 hoặc 1,có
+previous_application,NFLAG_INSURED_ON_APPROVAL,Có mua bảo hiểm,cờ 0/1,0 hoặc 1,có
+previous_application,DAYS_FIRST_DRAWING,Ngày giải ngân đầu tiên,số ngày,dò mã 365243,có
+previous_application,DAYS_FIRST_DUE,Hạn trả kỳ đầu,số ngày,dò mã 365243,có
+previous_application,DAYS_LAST_DUE_1ST_VERSION,Chưa rõ: mô tả ghi là kỳ đầu,số ngày,dò mã 365243,có
+previous_application,DAYS_LAST_DUE,Hạn trả kỳ cuối,số ngày,dò mã 365243,có
+previous_application,DAYS_TERMINATION,Ngày dự kiến kết thúc,số ngày,dò mã 365243,có
+POS_CASH_balance,SK_ID_PREV,Mã đơn cũ tại Home Credit,mã khóa,"có thể trùng, mỗi tháng một dòng",có
+POS_CASH_balance,SK_ID_CURR,Mã đơn đang xin,mã khóa,có thể trùng,có
+POS_CASH_balance,MONTHS_BALANCE,"Tháng, tính từ lúc nộp đơn",số tháng,<= 0,có
+POS_CASH_balance,CNT_INSTALMENT,"Tổng số kỳ, có thể đổi giữa chừng",số đếm,>= 0,có
+POS_CASH_balance,CNT_INSTALMENT_FUTURE,Số kỳ còn phải trả,số đếm,">= 0, không lớn hơn CNT_INSTALMENT",có
+POS_CASH_balance,NAME_CONTRACT_STATUS,Trạng thái trong tháng,nhóm chữ,"9 nhóm, có XNA",có
+POS_CASH_balance,SK_DPD,Số ngày quá hạn,số ngày,>= 0,có
+POS_CASH_balance,SK_DPD_DEF,"Số ngày quá hạn, bỏ qua nợ nhỏ",số ngày,">= 0, không lớn hơn SK_DPD",có
+credit_card_balance,SK_ID_PREV,Mã đơn cũ (thẻ),mã khóa,"có thể trùng, mỗi tháng một dòng",có
+credit_card_balance,SK_ID_CURR,Mã đơn đang xin,mã khóa,có thể trùng,có
+credit_card_balance,MONTHS_BALANCE,"Tháng, tính từ lúc nộp đơn",số tháng,<= 0,có
+credit_card_balance,AMT_BALANCE,Dư nợ thẻ trong tháng,số tiền,thường >= 0,có
+credit_card_balance,AMT_CREDIT_LIMIT_ACTUAL,Hạn mức thẻ,số tiền,>= 0,có
+credit_card_balance,AMT_DRAWINGS_CURRENT,Tổng tiền đã tiêu trong tháng,số tiền,>= 0,có
+credit_card_balance,AMT_DRAWINGS_ATM_CURRENT,Tiền rút ở ATM,số tiền,>= 0,có
+credit_card_balance,AMT_DRAWINGS_POS_CURRENT,Tiền mua hàng,số tiền,>= 0,có
+credit_card_balance,AMT_DRAWINGS_OTHER_CURRENT,Tiền tiêu cách khác,số tiền,>= 0,có
+credit_card_balance,CNT_DRAWINGS_CURRENT,Tổng số lần tiêu,số đếm,>= 0,có
+credit_card_balance,CNT_DRAWINGS_ATM_CURRENT,Số lần rút ATM,số đếm,>= 0,có
+credit_card_balance,CNT_DRAWINGS_POS_CURRENT,Số lần mua hàng,số đếm,>= 0,có
+credit_card_balance,CNT_DRAWINGS_OTHER_CURRENT,Số lần tiêu cách khác,số đếm,>= 0,có
+credit_card_balance,AMT_INST_MIN_REGULARITY,Số tiền tối thiểu phải trả,số tiền,>= 0,có
+credit_card_balance,AMT_PAYMENT_CURRENT,Tiền đã trả trong tháng,số tiền,>= 0,có
+credit_card_balance,AMT_PAYMENT_TOTAL_CURRENT,"Tổng tiền đã trả, chưa rõ khác cột trên thế nào",số tiền,>= 0,có
+credit_card_balance,AMT_RECEIVABLE_PRINCIPAL,Phần nợ gốc khách còn thiếu,số tiền,thường >= 0,có
+credit_card_balance,AMT_RECIVABLE,Số khách còn thiếu,số tiền,thường >= 0,có
+credit_card_balance,AMT_TOTAL_RECEIVABLE,Tổng số khách còn thiếu,số tiền,thường >= 0,có
+credit_card_balance,CNT_INSTALMENT_MATURE_CUM,"Số kỳ đã trả, cộng dồn",số đếm,>= 0,có
+credit_card_balance,NAME_CONTRACT_STATUS,Trạng thái trong tháng,nhóm chữ,vài nhóm,có
+credit_card_balance,SK_DPD,Số ngày quá hạn,số ngày,>= 0,có
+credit_card_balance,SK_DPD_DEF,"Số ngày quá hạn, bỏ qua nợ nhỏ",số ngày,">= 0, không lớn hơn SK_DPD",có
+installments_payments,SK_ID_PREV,Mã đơn cũ tại Home Credit,mã khóa,có thể trùng,có
+installments_payments,SK_ID_CURR,Mã đơn đang xin,mã khóa,có thể trùng,có
+installments_payments,NUM_INSTALMENT_VERSION,"Phiên bản lịch trả, 0 là thẻ tín dụng",số đếm,>= 0,có
+installments_payments,NUM_INSTALMENT_NUMBER,Số thứ tự kỳ,số đếm,>= 1,có
+installments_payments,DAYS_INSTALMENT,Ngày phải trả,số ngày,<= 0,có
+installments_payments,DAYS_ENTRY_PAYMENT,Ngày trả thật,số ngày,"<= 0, trống 2.905 dòng",có
+installments_payments,AMT_INSTALMENT,Số tiền phải trả của kỳ,số tiền,>= 0,có
+installments_payments,AMT_PAYMENT,Số tiền trả thật trong lần đó,số tiền,>= 0,có
